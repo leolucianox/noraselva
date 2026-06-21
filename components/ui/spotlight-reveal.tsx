@@ -1,6 +1,11 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useTransform,
+} from "framer-motion";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { useSpotlight } from "@/components/ui/spotlight-context";
 
@@ -11,16 +16,18 @@ type Props = {
 };
 
 /**
- * A solid accent layer sits over a photo. A radial mask that follows the cursor
- * (tracked at window level by SpotlightProvider) punches a hard-edged circular
- * hole in the accent, revealing the photo underneath — like a magnifying glass.
- * The header reads the same coords to paint its text white inside the circle.
+ * A solid accent layer sits over a photo. A radial mask punches a hard-edged
+ * circular hole that reveals the photo underneath. On hover devices the circle
+ * follows the cursor (fixed radius); on touch its radius grows with scroll. Both
+ * are driven by the shared SpotlightProvider, so the header/hero text can paint
+ * white inside the same circle.
  */
 export function SpotlightReveal({ image, children, className }: Props) {
   const spot = useSpotlight();
   const fx = useMotionValue(-9999);
   const fy = useMotionValue(-9999);
-  const radius = spot?.radius ?? 400;
+  const fr = useMotionValue(400);
+  const radius = spot?.radius ?? fr;
   const sx = spot?.sx ?? fx;
   const sy = spot?.sy ?? fy;
 
@@ -28,6 +35,7 @@ export function SpotlightReveal({ image, children, className }: Props) {
   const mask = useMotionTemplate`radial-gradient(circle ${radius}px at ${sx}px ${sy}px, transparent 0, transparent 100%, #000 100%)`;
   const ringLeft = useMotionTemplate`${sx}px`;
   const ringTop = useMotionTemplate`${sy}px`;
+  const ringSize = useTransform(radius, (r) => r * 2);
 
   return (
     <div className={className}>
@@ -49,8 +57,8 @@ export function SpotlightReveal({ image, children, className }: Props) {
         style={{
           left: ringLeft,
           top: ringTop,
-          width: radius * 2,
-          height: radius * 2,
+          width: ringSize,
+          height: ringSize,
           x: "-50%",
           y: "-50%",
         }}

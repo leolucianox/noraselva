@@ -9,7 +9,8 @@ export function Hero() {
   const spot = useSpotlight();
   const fx = useMotionValue(-9999);
   const fy = useMotionValue(-9999);
-  const radius = spot?.radius ?? 400;
+  const fr = useMotionValue(400);
+  const radius = spot?.radius ?? fr;
   const sx = spot?.sx ?? fx;
   const sy = spot?.sy ?? fy;
 

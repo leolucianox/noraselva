@@ -108,9 +108,10 @@ export function Header() {
   // fallbacks keep hook order stable if the provider is ever absent
   const fx = useMotionValue(-9999);
   const fy = useMotionValue(-9999);
+  const fr = useMotionValue(400);
   const sx = spot?.sx ?? fx;
   const sy = spot?.sy ?? fy;
-  const radius = spot?.radius ?? 400;
+  const radius = spot?.radius ?? fr;
   const mask = useMotionTemplate`radial-gradient(circle ${radius}px at ${sx}px ${sy}px, #000 0, #000 100%, transparent 100%)`;
 
   useEffect(() => {
