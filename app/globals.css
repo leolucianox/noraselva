@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * Nora Selva — design tokens                                          *
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-paper: #f6f6f1; /* warm off-white                       */
+  --color-ink: #1a1a1a; /* near-black                            */
+  --color-brand: #8b9474; /* sage / olive accent                  */
+  --color-line: #d8d8d2; /* warm light gray (placeholders/lines)  */
+
+  --font-heading: var(--font-benchnine);
+  --font-body: var(--font-saira);
+
+  /* type scale (base 16px) */
+  --text-h1: 11rem;
+  --text-h2: 5rem;
+  --text-h3: 2.2rem;
+  --text-h4: 1.6rem;
+  --text-large: 1.5rem;
+  --text-normal: 1.2rem;
+  --text-small: 0.9rem;
+  --text-meta: 1rem;
+
+  /* layout */
+  --gutter: 4vw;
+  --max-site: 1800px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Font helpers — reference next/font vars DIRECTLY inside the real    *
+ * font-family declaration so the substitution happens on the element  *
+ * itself (avoids the Tailwind-v4 + next/font silent-fallback gotcha).  *
+ * ------------------------------------------------------------------ */
+.font-heading {
+  font-family: var(--font-benchnine), "Arial Narrow", sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.font-body {
+  font-family: var(--font-saira), "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+}
+
+.font-meta {
+  font-family: var(--font-saira), "Arial Narrow", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* .snap-section is a marker queried by the Lenis Snap instance (see smooth-scroll) */
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-saira), "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  -webkit-font-smoothing: antialiased;
+  /* clip (not hidden) keeps sticky/position contexts working */
+  overflow-x: clip;
+}
+
+/* Lenis smooth-scroll recommended resets */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* utility: equal-margin centered image cap for the services hover */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
