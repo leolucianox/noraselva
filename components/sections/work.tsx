@@ -38,14 +38,14 @@ export function Work() {
         </Marquee>
 
         {/* category filter */}
-        <div className="mt-6 flex flex-wrap justify-center gap-3 px-[var(--gutter)]">
+        <div className="mt-6 flex flex-nowrap justify-center gap-2 px-[var(--gutter)] sm:flex-wrap sm:gap-3">
           {work.categories.map((c) => (
             <button
               key={c.id}
               type="button"
               onClick={() => setCat(c.id)}
               className={cn(
-                "font-meta border px-5 py-2 text-[11px] uppercase tracking-[0.06em] transition-colors duration-300",
+                "font-meta border px-2.5 py-1.5 text-[9px] uppercase tracking-[0.04em] transition-colors duration-300 sm:px-5 sm:py-2 sm:text-[11px] sm:tracking-[0.06em]",
                 cat === c.id
                   ? "bg-brand border-ink text-ink"
                   : "border-ink/20 text-ink/60 hover:border-ink/50 hover:text-ink",
@@ -70,7 +70,7 @@ export function Work() {
             >
               {items.map((item, i) => (
                 <figure key={item.caption} className="shrink-0">
-                  <span className="font-meta text-ink/50 mb-3 block text-[11px]">
+                  <span aria-hidden className="font-meta invisible mb-3 block text-[11px]">
                     0{i + 1}
                   </span>
                   <PlaceholderImage
